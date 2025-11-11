@@ -1,0 +1,325 @@
+/* Стили для плагина Tables Plus */
+
+/* Анимация открытия модального окна */
+@keyframes modalPopIn {
+    0% {
+        transform: scale(0);
+        opacity: 50;
+    }
+    70% {
+        transform: scale(1.01);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.modal.tables-plus-modal-container {
+    animation: modalPopIn 0.3s cubic-bezier(0.78, 0.75, 0.265, 1.05);
+}
+
+.tables-plus-modal {
+    padding: 20px;
+}
+
+.tables-plus-modal h2 {
+    margin-top: -20px;
+    margin-bottom: 50px;
+    color: var(--text-normal);
+}
+
+/* Контейнер для строки с полем */
+.tables-plus-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    gap: 15px;
+}
+
+/* Лейбл */
+.tables-plus-label {
+    flex-shrink: 0;
+    color: var(--text-normal);
+    font-size: 14px;
+}
+
+.tables-plus-label-disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Контейнер для инпута и кнопки очистки */
+.tables-plus-input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 235px;
+}
+
+/* Контейнер только с чекбоксом - выравниваем по правому краю */
+.tables-plus-checkbox-only {
+    justify-content: flex-end;
+}
+
+/* Контейнер для кнопок пресетов - выравниваем по правому краю */
+.tables-plus-presets-buttons {
+    justify-content: flex-end;
+}
+
+/* Поле ввода */
+.tables-plus-input {
+    flex: 1;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 4px;
+    padding: 6px 12px;
+    background-color: var(--background-primary);
+    color: var(--text-normal);
+    font-size: 13px;
+    min-width: 0;
+}
+
+.tables-plus-input:focus {
+    outline: none;
+    border-color: var(--interactive-accent);
+}
+
+/* Поле для горячей клавиши */
+.tables-plus-hotkey {
+    background-color: var(--background-secondary);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.tables-plus-hotkey:hover {
+    background-color: var(--background-secondary-alt);
+}
+
+.tables-plus-hotkey.recording {
+    background-color: var(--interactive-accent);
+    color: var(--text-on-accent);
+}
+
+/* Кнопка очистки */
+.tables-plus-clear-btn {
+    padding: 4px 10px;
+    border-radius: 3px;
+    border: 1px solid var(--background-modifier-border);
+    background-color: var(--background-secondary);
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+    transition: all 0.2s;
+}
+
+.tables-plus-clear-btn:hover {
+    background-color: var(--background-modifier-error);
+    color: var(--text-error);
+    border-color: var(--background-modifier-error);
+}
+
+/* Контейнер кнопок */
+.tables-plus-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+/* Кнопки */
+.tables-plus-btn {
+    padding: 8px 20px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    transition: opacity 0.2s;
+}
+
+.tables-plus-btn:hover {
+    opacity: 0.8;
+}
+
+.tables-plus-modal .tables-plus-btn-primary {
+    background-color: #573199 !important;
+    color: white !important;
+}
+
+.tables-plus-btn-secondary {
+    background-color: var(--background-secondary);
+    color: var(--text-normal);
+    border: 1px solid var(--background-modifier-border);
+}
+
+.tables-plus-notice {
+    background-color: var(--interactive-accent);
+    color: white;
+    padding: 10px 15px;
+    border-radius: 4px;
+}
+
+/* Color picker */
+.tables-plus-color-picker {
+    width: 160px !important;
+    height: 32px;
+    padding: 2px !important;
+    cursor: pointer;
+    flex: 1 !important;
+}
+
+.tables-plus-color-picker::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+.tables-plus-color-picker::-webkit-color-swatch {
+    border: none;
+    border-radius: 3px;
+}
+
+/* Checkbox */
+.tables-plus-checkbox {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: var(--interactive-accent);
+    flex-shrink: 0;
+}
+
+.tables-plus-checkbox:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Кнопки с иконками для пресетов */
+.tables-plus-btn-icon {
+    padding: 6px 12px;
+    border-radius: 4px;
+    border: 1px solid var(--background-modifier-border);
+    background-color: var(--background-secondary);
+    color: var(--text-normal);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tables-plus-btn-icon:hover {
+    background-color: var(--interactive-accent);
+    color: var(--text-on-accent);
+    border-color: var(--interactive-accent);
+}
+
+.tables-plus-btn-icon svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* Контейнер пресетов */
+.tables-plus-presets-empty {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.tables-plus-empty-text {
+    color: var(--text-muted);
+    font-size: 18px;
+    font-style: italic;
+}
+
+.tables-plus-presets-container {
+    max-height: 400px;
+    overflow-y: auto;
+    margin-bottom: 20px;
+}
+
+/* Элемент пресета */
+.tables-plus-preset-item {
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+    background-color: var(--background-primary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.tables-plus-preset-item:hover,
+.tables-plus-preset-item-hover {
+    background-color: var(--background-secondary);
+    border-color: var(--interactive-accent);
+}
+
+.tables-plus-preset-name {
+    font-size: 14px;
+    color: var(--text-normal);
+    font-weight: 500;
+    flex: 1;
+}
+
+/* Кнопка редактирования пресета */
+.tables-plus-preset-edit {
+    padding: 2px 8px;
+    border-radius: 3px;
+    border: 1px solid var(--background-modifier-border);
+    background-color: var(--background-secondary);
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+
+.tables-plus-preset-edit:hover {
+    background-color: var(--interactive-accent-hover);
+    color: var(--text-accent);
+    border-color: var(--interactive-accent);
+}
+
+/* Кнопка сохранения названия пресета */
+.tables-plus-preset-save {
+    padding: 2px 8px;
+    border-radius: 3px;
+    border: 1px solid var(--background-modifier-border);
+    background-color: var(--background-secondary);
+    color: var(--text-success);
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+
+.tables-plus-preset-save:hover {
+    background-color: var(--background-modifier-success);
+    color: var(--text-on-accent);
+    border-color: var(--color-green);
+}
+
+/* Кнопка удаления пресета */
+.tables-plus-preset-delete {
+    padding: 2px 8px;
+    border-radius: 3px;
+    border: 1px solid var(--background-modifier-border);
+    background-color: var(--background-secondary);
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+
+.tables-plus-preset-delete:hover {
+    background-color: var(--background-modifier-error);
+    color: var(--text-error);
+    border-color: var(--background-modifier-error);
+}
